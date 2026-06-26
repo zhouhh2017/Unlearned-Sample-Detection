@@ -1,0 +1,47 @@
+model:
+  base_model: "Qwen/Qwen2.5-1.5B-Instruct"
+  max_length: 2048
+
+sft:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  learning_rate: 2.0e-5
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  max_epochs: 3
+  convergence_patience: 3
+  convergence_min_delta: 0.001
+
+detection:
+  num_samples: 5
+  unlearned_threshold: 0.2
+  top_k: 1000
+  temperature: 1.0
+  max_new_tokens: 512
+
+probing:
+  knowledge_exist_threshold: 0.8
+  js_divergence_conflict_threshold: 0.3
+  blind_pass_threshold: 0.2
+  blind_bon_threshold: 0.1
+  probing_num_samples: 10
+
+mitigation:
+  cpt_general_ratio: 0.8
+  cpt_augmented_ratio: 0.2
+  confidence_threshold: 0.7
+  similarity_threshold: 0.85
+  num_buckets: 4
+  resample_interval: 500
+  resample_drop_threshold: 0.05
+  epoch_increment_delta: 0.01
+  initial_epoch: 1
+
+openie:
+  model: "stanford-openie"
+  jar_path: null
+
+judge:
+  model: "gpt-4o"
+  fallback_model: "deepseek-chat"
